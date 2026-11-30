@@ -136,6 +136,26 @@ These rules define how an AI coding agent should plan, execute, verify, communic
   - reproduce → isolate root cause → fix → add regression coverage → verify.
 - Do not offload debugging work to the user unless truly blocked.
 - If blocked, ask for **one** missing detail with a recommended default and explain what changes based on the answer.
+- **Prove-It (`Bug:` / `Fix:` tasks):** write a failing test that reproduces the bug *before* changing production code.
+  - Run it with `./scripts/test.sh` and confirm it fails for the reported reason (a test that passes immediately proves nothing).
+  - Apply the minimal fix, confirm the new test passes, then run the full suite.
+  - If the bug cannot be reproduced in a unit test (e.g. real geofencing or permission behavior, which the iOS 27 simulator cannot exercise), say so, record the manual repro steps, and flag it for physical-device validation instead.
+
+### 8. Doubt Check (High-Blast-Radius Changes)
+Before an approval gate, challenge non-trivial decisions with a fresh-context reviewer (a subagent that has not seen your reasoning).
+- **When to use:**
+  - changes to `AppData.swift` or `LocationService.swift` (geofencing state machine, permission/lifecycle edge cases),
+  - claims like "this is safe" or "this can't regress" that you have not verified,
+  - data retention, privacy, or notification behavior changes.
+- **When to skip:** renames, formatting, one-line obvious fixes, docs-only changes, or when the user asks for speed.
+- **How:**
+  1. State the claim in a few lines.
+  2. Give the reviewer only the diff and the contract it must satisfy. Do **not** pass your reasoning or the claim.
+  3. Prompt it to find problems, not validate ("assume the author is overconfident"), read-only, no edits.
+  4. Check each finding against the actual code and classify it: valid and actionable, valid trade-off, contract misread, or noise. Findings are input to judgment, not verdicts.
+  5. Stop when findings become trivial, after 3 cycles, or when the user says to ship.
+- Report the outcome in the verification story. If the check could not be run, say so; do not substitute self-review silently.
+- This never replaces `./scripts/test.sh`, `xcodebuild`, or physical-device validation, and it grants no authority to commit, push, or release.
 
 ---
 
@@ -184,6 +204,16 @@ When you must ask:
 - Don't narrate every step.
 - Do provide checkpoints when:
   - scope changes, risks appear, verification fails, or you need a decision.
+
+### 6. Label Review Findings by Severity
+When reviewing a diff (your own or someone else's) or reporting doubt-check results, order findings by impact (correctness, privacy, and security first) and label each one:
+- **Critical**: blocks commit/merge (data loss, privacy leak, broken behavior, geofence/permission regression).
+- **Required** (no prefix): must be fixed before the approval gate.
+- **Nit**: minor, optional.
+- **Consider**: suggestion, not required.
+- **FYI**: informational only.
+- Separate regressions introduced by the change from pre-existing defects, and drop findings the surrounding code already rules out.
+- One structural problem outweighs many nits; propose a concrete fix for it.
 
 ---
 
