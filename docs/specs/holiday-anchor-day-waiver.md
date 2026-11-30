@@ -143,8 +143,9 @@ handling does from the Weekly Policy screen.
 - **Accessibility:** G4 reuses the existing row (`DesignTokens`, existing label). Confirm
   VoiceOver reads it in the new position. G5 control needs a label and hint.
 - **Release:** G4 and G5 are user-visible; a What's New entry (`weeklyStarterPreset`, 1.17.2)
-  is added. Ships as 1.17.2 (build 1) for TestFlight device validation (commit 5322943); no
-  Fastlane or signing change. Build 1 of 1.17.2 must not have been uploaded before.
+  is added. Ships as 1.17.2 for TestFlight device validation (version bump in commit 5322943);
+  no Fastlane or signing change. 1.17.2 (1) is already on TestFlight and has not been submitted
+  for App Store review; later TestFlight uploads get a higher build number.
 - **Validation:** `./scripts/test.sh` and the `xcodebuild` command from CLAUDE.md.
 
 ## 7. Out of scope
