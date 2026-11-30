@@ -39,12 +39,23 @@ struct PolicySettingsView: View {
                 weeklyPolicySection
             }
 
+            // The holiday calendar drives weekly requirements too, so it must
+            // be reachable in every cadence that uses it. Placed once.
+            let holidayPlacement = trackingCadence.holidayCalendarPlacement(
+                autoCalculateGoal: autoCalculateGoal
+            )
+            if holidayPlacement == .afterWeeklyPolicy {
+                holidayCalendarSection
+            }
+
             if trackingCadence.includesMonthly {
                 calculationMethodSection
 
                 if autoCalculateGoal {
                     companyPolicySection
-                    holidayCalendarSection
+                    if holidayPlacement == .withMonthlyGoal {
+                        holidayCalendarSection
+                    }
                     ptoSection
                     calculationPreviewSection
                 } else {
@@ -370,9 +381,9 @@ struct PolicySettingsView: View {
     // MARK: - Save Methods
     
     private func saveTrackingCadence(_ value: TrackingCadence) {
-        var newSettings = appData.settings
-        newSettings.trackingCadence = value
-        appData.updateSettings(newSettings)
+        // Applies the weekly starting preset the first time weekly tracking is
+        // switched on with an untouched policy; see WeeklyPolicyStarter.swift.
+        appData.updateSettings(appData.settings.changingTrackingCadence(to: value))
     }
 
     private func saveAutoCalculateSetting(_ value: Bool) {
