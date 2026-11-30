@@ -1,9 +1,11 @@
 # Delta spec: weekly policy alignment with the IT in-office FAQ
 
 - **Status:** Draft v2 (2026-11-30). All open questions resolved. Implemented on
-  `feature/weekly-starter-preset-and-calendar-access`; automated tests pass. AC11 (row appears
-  once) and AC13 (calendar edit updates a holiday week), plus the G5 screen check, are
-  **not yet verified on a simulator**. Rewritten after reading the primary sources.
+  `feature/weekly-starter-preset-and-calendar-access`; automated tests pass. Verified by hand on
+  iPhone 16 Pro, iOS 18.6 (2026-11-30): AC10, AC11 (with auto-calculate on and off), AC12,
+  AC13, and the G5 preset (stock policy, then Monthly to Weekly, showed time-away on, PTO 2,
+  holidays 0, waiver on). Not checked on a device or simulator: AC15 (unit tests only),
+  VoiceOver for the row in its new position, and the widget. Rewritten after reading the primary sources.
   v1 assumed a narrower holiday rule and proposed a new setting (Option B); withdrawn, confirmed 2026-11-30.
 - **Branch:** `feature/holiday-anchor-delta-spec` (docs only)
 - **Related:** issue #9 (waiver gating, multi-holiday weeks, week-isolation test), #6 (business travel)
