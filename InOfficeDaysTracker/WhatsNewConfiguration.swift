@@ -10,6 +10,64 @@ import WhatsNewKit
 
 struct WhatsNewConfiguration {
 
+    // MARK: - Version 1.17.2: Weekly Starter Preset
+
+    /// The WhatsNew instance for version 1.17.2 weekly starter preset and
+    /// holiday calendar visibility. See docs/specs/holiday-anchor-day-waiver.md (G4, G5).
+    ///
+    /// The preset only applies when someone switches from Monthly to a cadence
+    /// that includes Weekly while their weekly policy is still untouched, so
+    /// the copy explains it for people who will hit that change silently.
+    static var weeklyStarterPreset: WhatsNew {
+        WhatsNew(
+            version: "1.17.2",
+            title: WhatsNew.Title(
+                text: "A Better Start for Weekly Tracking",
+                foregroundColor: DesignTokens.textPrimary
+            ),
+            features: [
+                // Starter preset
+                WhatsNew.Feature(
+                    image: WhatsNew.Feature.Image(
+                        systemName: "wand.and.stars",
+                        foregroundColor: DesignTokens.cyanAccent
+                    ),
+                    title: "A Common Hybrid Starting Point",
+                    subtitle: "Switching to Weekly now starts you at 3 office days a week, with one on Monday or Friday, and PTO and holidays lowering your goal"
+                ),
+
+                // Customization is preserved
+                WhatsNew.Feature(
+                    image: WhatsNew.Feature.Image(
+                        systemName: "slider.horizontal.3",
+                        foregroundColor: DesignTokens.successGreen
+                    ),
+                    title: "Your Own Settings Stay Put",
+                    subtitle: "A weekly policy you've already changed is never overwritten. Adjust the starting point in Settings → Goals & Policy → Weekly Policy"
+                ),
+
+                // Holiday calendar visibility
+                WhatsNew.Feature(
+                    image: WhatsNew.Feature.Image(
+                        systemName: "calendar.badge.exclamationmark",
+                        foregroundColor: DesignTokens.orangeAccent
+                    ),
+                    title: "Holiday Calendar in Weekly Tracking",
+                    subtitle: "See and manage your company holidays whenever weekly tracking is on, right below the Weekly Policy row"
+                )
+            ],
+            primaryAction: WhatsNew.PrimaryAction(
+                title: "Got It",
+                backgroundColor: .accentColor,
+                foregroundColor: .white,
+                hapticFeedback: .notification(.success),
+                onDismiss: {
+                    debugLog("✅", "[WhatsNew] Weekly starter preset showcase dismissed")
+                }
+            )
+        )
+    }
+
     // MARK: - Version 1.16.0: Time Away
 
     /// The WhatsNew instance for version 1.16.0 PTO/holiday handling.
@@ -314,6 +372,7 @@ extension InOfficeDaysTrackerApp: WhatsNewCollectionProvider {
     
     /// Provide all WhatsNew instances for different versions
     var whatsNewCollection: WhatsNewCollection {
+        WhatsNewConfiguration.weeklyStarterPreset         // 1.17.2
         WhatsNewConfiguration.weeklyTimeAway              // 1.16.0
         WhatsNewConfiguration.weeklyHybridPolicy         // 1.15.0
         WhatsNewConfiguration.ptoManagementAndRounding  // 1.13.0

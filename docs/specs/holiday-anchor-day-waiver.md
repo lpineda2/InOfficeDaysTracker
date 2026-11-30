@@ -7,7 +7,7 @@
   holidays 0, waiver on). Not checked on a device or simulator: AC15 (unit tests only),
   VoiceOver for the row in its new position, and the widget. Rewritten after reading the primary sources.
   v1 assumed a narrower holiday rule and proposed a new setting (Option B); withdrawn, confirmed 2026-11-30.
-- **Branch:** `feature/holiday-anchor-delta-spec` (docs only)
+- **Branch:** `feature/weekly-starter-preset-and-calendar-access` (spec started on `feature/holiday-anchor-delta-spec`)
 - **Related:** issue #9 (waiver gating, multi-holiday weeks, week-isolation test), #6 (business travel)
 - **Code:** `Models/WeeklyPolicy.swift`, `Models/WeeklyComplianceEvaluator.swift`
 - **Tests:** `InOfficeDaysTrackerTests/AnchorDayExcusalTests.swift`, `PTOHolidayAdjustmentTests.swift`
@@ -142,7 +142,9 @@ handling does from the Weekly Policy screen.
   is edited, so there is no widget copy to sync. Still build both paths and say so in the summary.
 - **Accessibility:** G4 reuses the existing row (`DesignTokens`, existing label). Confirm
   VoiceOver reads it in the new position. G5 control needs a label and hint.
-- **Release:** G4 and G5 are user-visible; add a What's New entry. No version or Fastlane change.
+- **Release:** G4 and G5 are user-visible; a What's New entry (`weeklyStarterPreset`, 1.17.2)
+  is added. Ships as 1.17.2 (build 1) for TestFlight device validation (commit 5322943); no
+  Fastlane or signing change. Build 1 of 1.17.2 must not have been uploaded before.
 - **Validation:** `./scripts/test.sh` and the `xcodebuild` command from CLAUDE.md.
 
 ## 7. Out of scope
